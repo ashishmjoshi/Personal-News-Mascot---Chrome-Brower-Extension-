@@ -1,0 +1,60 @@
+{
+    "manifest_version": 3,
+    "name": "Mascot Tech",
+    "version": "2.1",
+    "description": "A draggable tech mascot that shares the latest tech news, AI updates, and gadget trends.",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage",
+        "alarms"
+    ],
+    "host_permissions": [
+        "https://feeds.bbci.co.uk/*",
+        "http://rss.cnn.com/*",
+        "https://www.reddit.com/*",
+        "https://news.google.com/*",
+        "https://www.theverge.com/*",
+        "https://techcrunch.com/*",
+        "https://www.wired.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "images/icon16.png",
+            "48": "images/icon48.png",
+            "128": "images/icon128.png"
+        }
+    },
+    "icons": {
+        "16": "images/icon16.png",
+        "48": "images/icon48.png",
+        "128": "images/icon128.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "images/*.png"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

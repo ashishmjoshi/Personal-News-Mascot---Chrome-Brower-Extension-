@@ -1,0 +1,116 @@
+/* Container: Fixed, High Z-Index, Grab Cursor */
+#mascot-buddy-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    z-index: 2147483647;
+    /* Max Z-Index */
+    cursor: grab;
+    user-select: none;
+    font-family: 'Segoe UI', sans-serif;
+    transition: transform 0.05s linear;
+    /* Smooth drag follow */
+}
+
+#mascot-buddy-container:active {
+    cursor: grabbing;
+}
+
+/* Image: Pointer Events NONE to prevent drag interference */
+#mascot-buddy-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: mascotFloat 3s ease-in-out infinite;
+    /* No clip-path: Transparency handled by JS Chroma Key */
+}
+
+@keyframes mascotFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+/* Speech Bubble */
+#mascot-buddy-bubble {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: white;
+    color: #333;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    width: 220px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    pointer-events: auto;
+}
+
+#mascot-buddy-bubble.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
+
+#mascot-buddy-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -10px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+}
+
+/* Close Button */
+#mascot-buddy-close {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 16px;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#mascot-buddy-close:hover {
+    color: #333;
+}
+
+/* Tell Me More Button */
+#mascot-buddy-more {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: #007bff;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background 0.2s;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#mascot-buddy-more:hover {
+    background: #0056b3;
+}
